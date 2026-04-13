@@ -806,8 +806,11 @@ package org.jetbrains.jewel.ui.component {
 
   public final class SpeedSearchAreaKt {
     method @SuppressCompatibility @androidx.compose.runtime.Composable @org.jetbrains.annotations.ApiStatus.Experimental @org.jetbrains.jewel.foundation.ExperimentalJewelApi public static void ProvideSearchMatchState(org.jetbrains.jewel.ui.component.SpeedSearchState speedSearchState, String? textContent, org.jetbrains.jewel.ui.component.styling.SearchMatchStyle style, kotlin.jvm.functions.Function0<kotlin.Unit> content);
-    method @SuppressCompatibility @androidx.compose.runtime.Composable @org.jetbrains.annotations.ApiStatus.Experimental @org.jetbrains.jewel.foundation.ExperimentalJewelApi public static void SpeedSearchArea(optional androidx.compose.ui.Modifier modifier, optional kotlin.jvm.functions.Function1<? super java.lang.String,? extends org.jetbrains.jewel.foundation.search.SpeedSearchMatcher> matcherBuilder, optional org.jetbrains.jewel.ui.component.styling.SpeedSearchStyle styling, optional org.jetbrains.jewel.ui.component.styling.TextFieldStyle textFieldStyle, optional androidx.compose.ui.text.TextStyle textStyle, optional org.jetbrains.jewel.ui.component.styling.SearchMatchStyle searchMatchStyle, optional androidx.compose.foundation.interaction.MutableInteractionSource? interactionSource, kotlin.jvm.functions.Function1<? super org.jetbrains.jewel.ui.component.SpeedSearchScope,kotlin.Unit> content);
+    method @SuppressCompatibility @androidx.compose.runtime.Composable @org.jetbrains.annotations.ApiStatus.Experimental @org.jetbrains.jewel.foundation.ExperimentalJewelApi public static void SpeedSearchArea(optional androidx.compose.ui.Modifier modifier, optional kotlin.jvm.functions.Function1<? super java.lang.String,? extends org.jetbrains.jewel.foundation.search.SpeedSearchMatcher> matcherBuilder, optional org.jetbrains.jewel.ui.component.styling.SpeedSearchStyle styling, optional org.jetbrains.jewel.ui.component.styling.TextFieldStyle textFieldStyle, optional androidx.compose.ui.text.TextStyle textStyle, optional org.jetbrains.jewel.ui.component.styling.SearchMatchStyle searchMatchStyle, optional androidx.compose.foundation.interaction.MutableInteractionSource? interactionSource, optional boolean dismissOnLoseFocus, kotlin.jvm.functions.Function1<? super org.jetbrains.jewel.ui.component.SpeedSearchScope,kotlin.Unit> content);
+    method @Deprecated @SuppressCompatibility @androidx.compose.runtime.Composable @org.jetbrains.annotations.ApiStatus.Experimental @org.jetbrains.jewel.foundation.ExperimentalJewelApi public static void SpeedSearchArea(optional androidx.compose.ui.Modifier modifier, optional kotlin.jvm.functions.Function1<? super java.lang.String,? extends org.jetbrains.jewel.foundation.search.SpeedSearchMatcher> matcherBuilder, optional org.jetbrains.jewel.ui.component.styling.SpeedSearchStyle styling, optional org.jetbrains.jewel.ui.component.styling.TextFieldStyle textFieldStyle, optional androidx.compose.ui.text.TextStyle textStyle, optional org.jetbrains.jewel.ui.component.styling.SearchMatchStyle searchMatchStyle, optional androidx.compose.foundation.interaction.MutableInteractionSource? interactionSource, kotlin.jvm.functions.Function1<? super org.jetbrains.jewel.ui.component.SpeedSearchScope,kotlin.Unit> content);
+    method @SuppressCompatibility @androidx.compose.runtime.Composable @org.jetbrains.annotations.ApiStatus.Experimental @org.jetbrains.jewel.foundation.ExperimentalJewelApi public static void SpeedSearchArea(org.jetbrains.jewel.ui.component.SpeedSearchState state, optional androidx.compose.ui.Modifier modifier, optional org.jetbrains.jewel.ui.component.styling.SpeedSearchStyle styling, optional org.jetbrains.jewel.ui.component.styling.TextFieldStyle textFieldStyle, optional androidx.compose.ui.text.TextStyle textStyle, optional org.jetbrains.jewel.ui.component.styling.SearchMatchStyle searchMatchStyle, optional androidx.compose.foundation.interaction.MutableInteractionSource? interactionSource, optional boolean dismissOnLoseFocus, kotlin.jvm.functions.Function1<? super org.jetbrains.jewel.ui.component.SpeedSearchScope,kotlin.Unit> content);
     method @SuppressCompatibility @org.jetbrains.annotations.ApiStatus.Experimental @org.jetbrains.jewel.foundation.ExperimentalJewelApi public static androidx.compose.runtime.ProvidableCompositionLocal<org.jetbrains.jewel.ui.component.NodeSearchMatchState?> getLocalNodeSearchMatchState();
+    method @SuppressCompatibility @androidx.compose.runtime.Composable @org.jetbrains.annotations.ApiStatus.Experimental @org.jetbrains.jewel.foundation.ExperimentalJewelApi public static org.jetbrains.jewel.ui.component.SpeedSearchState rememberSpeedSearchState(optional kotlin.jvm.functions.Function1<? super java.lang.String,? extends org.jetbrains.jewel.foundation.search.SpeedSearchMatcher> matcherBuilder);
     property @SuppressCompatibility @org.jetbrains.annotations.ApiStatus.Experimental @org.jetbrains.jewel.foundation.ExperimentalJewelApi public static androidx.compose.runtime.ProvidableCompositionLocal<org.jetbrains.jewel.ui.component.NodeSearchMatchState?> LocalNodeSearchMatchState;
   }
 
@@ -824,6 +827,7 @@ package org.jetbrains.jewel.ui.component {
   @SuppressCompatibility @org.jetbrains.annotations.ApiStatus.Experimental @org.jetbrains.jewel.foundation.ExperimentalJewelApi public interface SpeedSearchState {
     method public suspend Object? attach(kotlinx.coroutines.flow.StateFlow<? extends java.util.List<java.lang.String?>> entriesFlow, optional kotlinx.coroutines.CoroutineDispatcher dispatcher, kotlin.coroutines.Continuation<? super kotlin.Unit>);
     method public boolean clearSearch();
+    method public org.jetbrains.jewel.foundation.search.SpeedSearchMatcher getCurrentMatcher();
     method public boolean getHasMatches();
     method public java.util.List<java.lang.Integer> getMatchingIndexes();
     method public androidx.compose.ui.Alignment.Vertical getPosition();
@@ -832,6 +836,8 @@ package org.jetbrains.jewel.ui.component {
     method public boolean isVisible();
     method public org.jetbrains.jewel.foundation.search.SpeedSearchMatcher.MatchResult matchResultForText(String? text);
     method public void setPosition(androidx.compose.ui.Alignment.Vertical);
+    method public void setVisible(boolean);
+    property public abstract org.jetbrains.jewel.foundation.search.SpeedSearchMatcher currentMatcher;
     property public abstract boolean hasMatches;
     property public abstract boolean isVisible;
     property public abstract java.util.List<java.lang.Integer> matchingIndexes;
@@ -1073,8 +1079,12 @@ package org.jetbrains.jewel.ui.component.styling {
   }
 
   @androidx.compose.runtime.Stable @org.jetbrains.jewel.foundation.GenerateDataFunctions public final class BannerMetrics {
-    ctor @KotlinOnly public BannerMetrics(androidx.compose.ui.unit.Dp borderWidth);
+    ctor @KotlinOnly public BannerMetrics(androidx.compose.ui.unit.Dp borderWidth, androidx.compose.foundation.shape.CornerSize cornerSize, androidx.compose.foundation.layout.PaddingValues padding);
+    method public androidx.compose.foundation.shape.CornerSize getCornerSize();
+    method public androidx.compose.foundation.layout.PaddingValues getPadding();
     property public androidx.compose.ui.unit.Dp borderWidth;
+    property public androidx.compose.foundation.shape.CornerSize cornerSize;
+    property public androidx.compose.foundation.layout.PaddingValues padding;
     field public static final org.jetbrains.jewel.ui.component.styling.BannerMetrics.Companion Companion;
   }
 
